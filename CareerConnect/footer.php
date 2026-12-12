@@ -1,0 +1,1 @@
+</main><footer class="footer"><span>© <?=date('Y')?> CareerConnect</span><span>Find your next opportunity.</span></footer></body></html>

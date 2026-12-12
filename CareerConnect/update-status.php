@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__.'/db.php';require_role('recruiter');$id=(int)($_POST['application_id']??0);$status=$_POST['status']??'';$allowed=['Applied','Under Review','Shortlisted','Rejected'];if(!in_array($status,$allowed,true)){flash('Invalid status.','error');header('Location: dashboard.php');exit;}$s=$pdo->prepare('UPDATE applications a JOIN jobs j ON j.id=a.job_id SET a.status=? WHERE a.id=? AND j.recruiter_id=?');$s->execute([$status,$id,$_SESSION['user']['id']]);flash('Application status updated.');header('Location: dashboard.php');exit;
